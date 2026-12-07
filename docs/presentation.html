@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSetter AI — 프로젝트 발표 자료</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --slide-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --indigo: #4f46e5;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .deck-wrapper {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--slide-bg);
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      padding: 46px 56px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .slide-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    p, li {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .card.accent-blue { border-top: 4px solid var(--primary); }
+    .card.accent-emerald { border-top: 4px solid var(--emerald); }
+    .card.accent-indigo { border-top: 4px solid var(--indigo); }
+    .card.accent-amber { border-top: 4px solid var(--amber); }
+
+    .badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #1e293b;
+      margin: 3px 4px 3px 0;
+    }
+
+    .badge.blue { background: var(--primary-soft); color: var(--primary); }
+    .badge.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .title-slide {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 65%, #ecfdf5 100%);
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 780px;
+    }
+
+    .arch-img-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      height: 380px;
+    }
+
+    .arch-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flow-box {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .flow-arrow {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--subtle);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+      margin-top: 16px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .btn-group { display: flex; gap: 8px; }
+
+    button {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover { background: #f8fafc; border-color: #cbd5e1; }
+    button.primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    button.primary:hover { background: #1d4ed8; }
+
+    .hint { font-size: 13px; color: var(--subtle); }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13.5px;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .controls { display: none; }
+      .deck-wrapper { max-width: none; gap: 0; }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        page-break-after: always;
+        height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-wrapper">
+
+    <!-- Slide 1: Title -->
+    <section class="slide title-slide active">
+      <div class="slide-header" style="border-bottom: none;">
+        <span class="eyebrow">Project Presentation</span>
+        <span class="slide-num">01 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h1>RoomSetter AI</h1>
+        <p class="subtitle">
+          <strong>생성형 AI(OpenAI Structured Outputs &amp; Vision)</strong>와<br />
+          <strong>수리적 최적화 엔진(Google OR-Tools CP-SAT)</strong>을 결합한<br />
+          다각형 방 맞춤형 가구 배치 추천 웹 애플리케이션
+        </p>
+        <div style="margin-top: 8px;">
+          <span class="badge blue">React 18 + TypeScript + Konva.js</span>
+          <span class="badge emerald">FastAPI + Pydantic v2</span>
+          <span class="badge amber">OpenAI gpt-4o-mini</span>
+          <span class="badge">Shapely + OR-Tools CP-SAT</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI — Smart Polygon Space Planner</span>
+        <span>키보드 ← / → 로 슬라이드 이동 · Ctrl+P 로 PDF 저장 가능</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: Problem & Motivation -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">01. Problem &amp; Motivation</span>
+        <span class="slide-num">02 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2>왜 RoomSetter AI를 만들었는가?</h2>
+        <div class="grid-3">
+          <div class="card accent-blue">
+            <h3>1. 비정형 다각형 방의 한계</h3>
+            <p>실제 주거 공간은 단순 직사각형이 아닌 ㄱ자형·ㄷ자형·꺾인 구조가 많지만, 기존 배치 시뮬레이터는 직사각형 위주거나 수동 배치에 의존합니다.</p>
+          </div>
+          <div class="card accent-amber">
+            <h3>2. 복잡한 공간 제약 조건</h3>
+            <p>출입문 회전 반경(안/밖 열림), 창문 채광, 콘센트 위치, 가구 앞 통행 여유 공간(Clearance)을 사람이 일일이 계산해 배치하기 어렵습니다.</p>
+          </div>
+          <div class="card accent-emerald">
+            <h3>3. 생성형 AI 단독 사용의 한계</h3>
+            <p>LLM에게 직접 좌표 배치를 맡기면 치수 오차, 가구 겹침, 벽 침범 등 기하학적 오류가 발생하기 쉬워 정밀 엔진과의 결합이 필요합니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI</span>
+        <span>Problem Definition</span>
+      </div>
+    </section>
+
+    <!-- Slide 3: Solution Overview -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">02. Solution Overview</span>
+        <span class="slide-num">03 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2>핵심 해결 전략: AI 의도 해석 + 수리 최적화</h2>
+        <div class="flow-row">
+          <div class="flow-box">
+            <span class="badge blue">STEP 1</span>
+            <h3 style="margin-top:8px;">다각형 방 입력</h3>
+            <p>웹 캔버스 직접 드로잉 또는 평면도 이미지 업로드(Vision)</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">
+            <span class="badge amber">STEP 2</span>
+            <h3 style="margin-top:8px;">자연어 요구사항 파싱</h3>
+            <p>OpenAI Structured Outputs로 가구 치수·여유공간·선호속성 JSON화</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">
+            <span class="badge emerald">STEP 3</span>
+            <h3 style="margin-top:8px;">CP-SAT 최적 배치</h3>
+            <p>Void 마스킹 + 하드/소프트 제약으로 상위 3개 배치안 도출</p>
+          </div>
+        </div>
+        <div class="card">
+          <p><strong>핵심 아이디어:</strong> 생성형 AI는 모호한 자연어·평면도를 <strong>정형 데이터로 변환</strong>하는 데 집중하고, 충돌 회피와 최적해 탐색은 <strong>결정론적 최적화 엔진(OR-Tools)</strong>이 담당하여 정확도와 편의성을 동시에 확보했습니다.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI</span>
+        <span>Hybrid AI + Optimization Architecture</span>
+      </div>
+    </section>
+
+    <!-- Slide 4: Key Features 1 -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">03. Key Features (1/2)</span>
+        <span class="slide-num">04 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2>다각형 방 빌더 &amp; 평면도 AI 파싱</h2>
+        <div class="grid-2">
+          <div class="card accent-blue">
+            <h3>RoomBuilder (Konva.js)</h3>
+            <ul>
+              <li><strong>10cm 단위 그리드 스냅</strong> 및 직교(90°) 스냅 토글</li>
+              <li>꼭짓점 클릭 기반 폴리곤 드로잉 &amp; 첫 점 클릭 시 자동 닫힘</li>
+              <li>각 벽면(Edge)의 실제 길이(cm) 실시간 표시</li>
+              <li>벽면 클릭으로 <strong>출입문(안/밖 열림·경첩 방향)</strong>, <strong>창문</strong>, <strong>콘센트</strong> 배치 및 드래그 이동</li>
+            </ul>
+          </div>
+          <div class="card accent-indigo">
+            <h3>평면도 이미지 파싱 (<code>/api/parse-blueprint</code>)</h3>
+            <ul>
+              <li>사용자가 평면도 이미지를 업로드하면 PIL로 전처리 수행</li>
+              <li><strong>OpenAI Vision</strong>이 방 외곽 꼭짓점과 문·창문 등 부착물을 정규화 좌표로 추출</li>
+              <li>기준 치수(cm)를 반영해 즉시 편집 가능한 다각형 방으로 변환</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI</span>
+        <span>Interactive Room Modeling</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: Key Features 2 -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">04. Key Features (2/2)</span>
+        <span class="slide-num">05 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2>자연어 가구 파싱 &amp; 상위 3개 배치안 비교</h2>
+        <div class="grid-2">
+          <div class="card accent-amber">
+            <h3>자연어 요구사항 파싱 (<code>/api/parse-requirements</code>)</h3>
+            <ul>
+              <li><code>gpt-4o-mini</code> + <strong>Pydantic Structured Outputs</strong> 적용</li>
+              <li>자연어 입력 → 가구 치수(<code>width_cm</code>, <code>depth_cm</code>) 자동 추정</li>
+              <li>통행 여유 공간(<code>clearance_front_cm</code>, <code>clearance_side_cm</code>) 설정</li>
+              <li>선호 속성 추출: <code>against_wall</code>, <code>near_window</code>, <code>near_outlet</code>, <code>away_from_door</code></li>
+            </ul>
+          </div>
+          <div class="card accent-emerald">
+            <h3>배치 결과 비교 뷰어 (<code>LayoutViewer</code>)</h3>
+            <ul>
+              <li>서로 유의미하게 다른 <strong>상위 3개 추천안</strong>을 탭으로 전환 비교</li>
+              <li>가구 본체뿐만 아니라 <strong>사람 통행용 여유 공간(Clearance Zone)</strong>을 반투명 가이드박스로 시각화</li>
+              <li>0° / 90° / 180° / 270° 회전 및 점수(Score) 확인 가능</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI</span>
+        <span>NL Parsing &amp; Visual Comparison</span>
+      </div>
+    </section>
+
+    <!-- Slide 6: System Architecture -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">05. System Architecture</span>
+        <span class="slide-num">06 / 10</span>
+      </div>
+      <div class="slide-body" style="gap: 10px;">
+        <h2 style="font-size: 24px;">전체 시스템 설계도</h2>
+        <div class="arch-img-wrap">
+          <img src="./system_architecture.jpg" alt="RoomSetter AI System Architecture" />
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI</span>
+        <span>docs/system_architecture.jpg</span>
+      </div>
+    </section>
+
+    <!-- Slide 7: Core Algorithm -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">06. Optimization Engine</span>
+        <span class="slide-num">07 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2>핵심 최적화 알고리즘 (<code>solver.py</code>)</h2>
+        <div class="grid-2">
+          <div class="card accent-indigo">
+            <h3>1. Shapely Bounding Box + Void Masking</h3>
+            <ul>
+              <li>임의의 다각형을 외접 직사각형으로 감싼 뒤, <strong>방 외부 빈 공간(Void)</strong>을 10cm 그리드 고정 장애물로 변환</li>
+              <li><strong>출입문 회전 반경(Swing Arc)</strong> 역시 고정 장애물로 마스킹하여 문 개폐 간섭 원천 차단</li>
+            </ul>
+          </div>
+          <div class="card accent-emerald">
+            <h3>2. Google OR-Tools CP-SAT 솔버</h3>
+            <ul>
+              <li><strong>하드 제약:</strong> 가구 본체+여유 공간과 방 경계/고정 장애물/타 가구 간 겹침 금지 (<code>AddNoOverlap2D</code>), 90° 단위 회전</li>
+              <li><strong>소프트 제약:</strong> 벽면 밀착, 창문·콘센트 인접, 문 거리 확보 점수 최대화</li>
+              <li><strong>다양성 보장:</strong> 서로 유의미하게 다른 상위 3개 해 추출</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI</span>
+        <span>Shapely + OR-Tools CP-SAT</span>
+      </div>
+    </section>
+
+    <!-- Slide 8: Tech Stack -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">07. Tech Stack</span>
+        <span class="slide-num">08 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2>기술 스택 구성</h2>
+        <div class="grid-2">
+          <div class="card accent-blue">
+            <h3>Frontend (Port 4000)</h3>
+            <ul>
+              <li><strong>React 18 &amp; TypeScript:</strong> 컴포넌트 기반 상태·타입 관리</li>
+              <li><strong>Vite &amp; Tailwind CSS:</strong> 빠른 개발 서버 및 유틸리티 UI 스타일링</li>
+              <li><strong>Konva.js (<code>react-konva</code>):</strong> 다각형 방 드로잉 및 2D 배치 결과 캔버스 렌더링</li>
+            </ul>
+          </div>
+          <div class="card accent-emerald">
+            <h3>Backend &amp; AI (Port 8000)</h3>
+            <ul>
+              <li><strong>FastAPI &amp; Pydantic v2:</strong> 비동기 REST API 및 엄격한 스키마 검증</li>
+              <li><strong>OpenAI Python SDK:</strong> <code>gpt-4o-mini</code> Structured Outputs &amp; Vision 파싱</li>
+              <li><strong>Shapely &amp; Google OR-Tools:</strong> 2D 기하 연산 및 CP-SAT 조합 최적화</li>
+              <li><strong>Pillow (PIL):</strong> 평면도 이미지 전처리</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI</span>
+        <span>Full-Stack Architecture</span>
+      </div>
+    </section>
+
+    <!-- Slide 9: GenAI Outcomes & Reflections -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">08. Generative AI Impact</span>
+        <span class="slide-num">09 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2>생성형 AI 활용 성과 및 인사이트</h2>
+        <div class="grid-2">
+          <div class="card accent-blue">
+            <h3>주요 활용 성과</h3>
+            <ul>
+              <li>자연어·평면도 입력 기반 End-to-End 가구 배치 웹 앱 완성</li>
+              <li>Structured Outputs 적용으로 백엔드 파싱 오류율 최소화</li>
+              <li>복잡한 Void 마스킹 및 2D 캔버스 프로토타이핑 기간 단축</li>
+              <li>사용자 수치 입력 부담 완화 및 다안 비교 UX 구현</li>
+            </ul>
+          </div>
+          <div class="card accent-amber">
+            <h3>사용 후 느낀점</h3>
+            <ul>
+              <li><strong>역할 분담의 중요성:</strong> AI(의도 해석) + 전통 알고리즘(정밀 계산)의 하이브리드 구조가 실무적 신뢰도가 높음</li>
+              <li><strong>명확한 스키마 정의:</strong> Pydantic 모델과 제약을 명확히 줄수록 AI 출력과 개발 보조 결과의 품질이 크게 향상됨</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI</span>
+        <span>Outcomes &amp; Learnings</span>
+      </div>
+    </section>
+
+    <!-- Slide 10: Thank You -->
+    <section class="slide title-slide">
+      <div class="slide-header" style="border-bottom: none;">
+        <span class="eyebrow">Closing</span>
+        <span class="slide-num">10 / 10</span>
+      </div>
+      <div class="slide-body" style="align-items: center; text-align: center;">
+        <h1>감사합니다</h1>
+        <p class="subtitle" style="text-align: center;">
+          <strong>RoomSetter AI</strong> — 누구나 쉽게 그리는 내 방, AI와 수리 최적화로 완성하는 최적의 공간
+        </p>
+        <div style="margin-top: 12px;">
+          <span class="badge blue">Q &amp; A</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>RoomSetter AI</span>
+        <span>End of Presentation</span>
+      </div>
+    </section>
+
+    <!-- Navigation Controls -->
+    <div class="controls">
+      <span class="hint">단축키: ← / → / Space 이동 · Ctrl+P 로 PDF 내보내기</span>
+      <div class="btn-group">
+        <button id="prevBtn" type="button">← 이전</button>
+        <button id="nextBtn" type="button" class="primary">다음 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        show(idx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        show(idx - 1);
+      }
+    });
+  </script>
+</body>
+</html>

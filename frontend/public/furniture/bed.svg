@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" preserveAspectRatio="none">
+    <!-- 매트리스 외곽 -->
+    <rect x="4" y="4" width="192" height="212" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+    <!-- 헤드보드 (위쪽 = -y, 정면은 +y) -->
+    <rect x="4" y="4" width="192" height="18" rx="4" fill="#64748b" stroke="#334155" stroke-width="3"/>
+    <!-- 베개 2개 -->
+    <rect x="20" y="30" width="72" height="40" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+    <rect x="108" y="30" width="72" height="40" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+    <!-- 이불 영역 -->
+    <path d="M 8 82 L 192 82 L 192 206 Q 192 212 186 212 L 14 212 Q 8 212 8 206 Z" fill="#93c5fd" fill-opacity="0.75" stroke="#2563eb" stroke-width="2.5"/>
+    <!-- 이불 접힌 선 -->
+    <line x1="8" y1="102" x2="192" y2="102" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+</svg>

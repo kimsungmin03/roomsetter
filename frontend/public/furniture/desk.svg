@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" preserveAspectRatio="none">
+    <!-- 책상 상판 -->
+    <rect x="4" y="4" width="172" height="72" rx="4" fill="#fef3c7" stroke="#78350f" stroke-width="3.5"/>
+    <!-- 듀얼 모니터 (뒤쪽 = -y) -->
+    <rect x="26" y="12" width="58" height="10" rx="2" fill="#1e293b"/>
+    <rect x="96" y="12" width="58" height="10" rx="2" fill="#1e293b"/>
+    <!-- 모니터 스탠드 -->
+    <rect x="50" y="22" width="10" height="6" fill="#475569"/>
+    <rect x="120" y="22" width="10" height="6" fill="#475569"/>
+    <!-- 키보드 & 마우스 -->
+    <rect x="56" y="40" width="54" height="16" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <rect x="120" y="42" width="14" height="12" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <!-- 의자 (정면 = +y) -->
+    <circle cx="90" cy="84" r="14" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
+    <path d="M 74 88 Q 90 98 106 88" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+</svg>

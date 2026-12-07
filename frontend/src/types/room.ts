@@ -12,6 +12,8 @@ export interface WallFixture {
     offset_ratio: number;
     width_cm: number;
     swing_direction: "inward" | "outward";
+    hinge_side?: "left" | "right";
+    wall_id?: string;
 }
 
 export type FurniturePreference =
@@ -27,6 +29,7 @@ export interface FurnitureSpec {
     depth_cm: number;
     clearance_front_cm: number;
     clearance_side_cm: number;
+    is_floor_item?: boolean;
     preferences: FurniturePreference[];
 }
 
@@ -47,10 +50,37 @@ export interface PlacedFurniture {
     total_y_cm: number;
     total_width_cm: number;
     total_depth_cm: number;
+    is_floor_item?: boolean;
 }
 
 export interface LayoutCandidate {
     rank: number;
     score: number;
     items: PlacedFurniture[];
+}
+
+export interface InteriorWall {
+    id: string;
+    points: Point2D[];
+}
+
+export interface SubRoom {
+    id: string;
+    label: string;
+    polygon: Point2D[];
+    exclude_furniture?: boolean;
+}
+
+export interface ImageBoundsCm {
+    x_cm: number;
+    y_cm: number;
+    width_cm: number;
+    height_cm: number;
+}
+
+export interface ParsedBlueprintResponse {
+    polygon: Point2D[];
+    fixtures: WallFixture[];
+    summary: string;
+    image_bounds_cm?: ImageBoundsCm | null;
 }

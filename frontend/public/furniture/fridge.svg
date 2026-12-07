@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90" preserveAspectRatio="none">
+    <!-- 냉장고/가전 본체 -->
+    <rect x="4" y="4" width="82" height="82" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="3.5"/>
+    <!-- 도어 전면부 (+y) -->
+    <rect x="4" y="72" width="82" height="14" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>
+    <!-- 손잡이 -->
+    <line x1="16" y1="88" x2="42" y2="88" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+</svg>

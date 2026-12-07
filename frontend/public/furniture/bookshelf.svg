@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 50" preserveAspectRatio="none">
+    <!-- 책장/수납장 본체 -->
+    <rect x="4" y="4" width="132" height="42" rx="3" fill="#fed7aa" stroke="#7c2d12" stroke-width="3.5"/>
+    <!-- 칸막이 -->
+    <line x1="48" y1="4" x2="48" y2="46" stroke="#9a3412" stroke-width="2"/>
+    <line x1="92" y1="4" x2="92" y2="46" stroke="#9a3412" stroke-width="2"/>
+    <line x1="4" y1="42" x2="136" y2="42" stroke="#7c2d12" stroke-width="2" stroke-dasharray="4,3"/>
+</svg>
